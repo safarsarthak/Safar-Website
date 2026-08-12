@@ -1,0 +1,5 @@
+import React from 'react'; import type {Metadata,Viewport} from 'next'; import {Manrope,JetBrains_Mono} from 'next/font/google'; import '../styles/tailwind.css';
+const manrope=Manrope({subsets:['latin'],weight:['400','500','600','700','800'],variable:'--font-manrope',display:'swap'}); const jetbrainsMono=JetBrains_Mono({subsets:['latin'],weight:['400','500','700'],variable:'--font-jetbrains',display:'swap'});
+export const viewport:Viewport={width:'device-width',initialScale:1};
+export const metadata:Metadata={metadataBase:new URL(process.env.NEXT_PUBLIC_SITE_URL||'http://localhost:3000'),title:'Safar Media Marketing — Your Journey to Success',description:'Safar Media Marketing is an Indian media and marketing agency delivering brand strategy, digital campaigns, and pan-India media planning that takes your brand on a winning journey.',icons:{icon:[{url:'/favicon.ico',type:'image/x-icon'}]}};
+export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en" className={`${manrope.variable} ${jetbrainsMono.variable}`}><body className={manrope.className}>{children}</body></html>}
